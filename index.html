@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Calculators</title>
+  <style>
+    body {font-family: Arial, Helvetica, sans-serif; background:#0f172a; color:#e5e7eb; margin:0; padding:20px;}
+    h1,h2,h3 {color:#f8fafc;}
+    .container {max-width:1250px; margin:auto;}
+    .card {background:#020617; border-radius:18px; padding:22px; margin-bottom:22px; box-shadow:0 10px 25px rgba(0,0,0,0.4);}    
+    label {display:block; margin-top:12px; font-size:.9rem; color:#cbd5f5;}
+    input,select {width:100%; padding:10px; margin-top:6px; border-radius:10px; border:none; background:#1e293b; color:#f8fafc;}
+    button {margin-top:22px; padding:15px; width:100%; border:none; border-radius:14px; background:#38bdf8; color:#020617; font-weight:bold; font-size:1rem; cursor:pointer;}
+    button:hover {background:#0ea5e9;}
+    .results {line-height:1.7;}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px;}
+    .small {font-size:.85rem; color:#94a3b8;}
+    .highlight {color:#38bdf8; font-weight:bold;}
+
+
+    /* Navigation */
+    .screen {display:none;}
+    #homeScreen {display:block; text-align:center; padding-top:40px;}
+
+
+    .home-btn {
+      position:fixed;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#38bdf8;
+      color:#020617;
+      padding:12px 25px;
+      border-radius:30px;
+      font-weight:bold;
+      cursor:pointer;
+      border:none;
+      box-shadow:0 5px 15px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+
+<div class="container">
+
+
+<!-- ========================= -->
+<!--        HOME PAGE          -->
+<!-- ========================= -->
+
+
+<div id="homeScreen" class="screen">
+  <h1>Fitness Calculators</h1>
+  <p class="small">Choose a calculator below</p>
+
+
+  <button onclick="showScreen('tdeeScreen')">TDEE Calculator</button>
+  <button onclick="showScreen('stepsScreen')">Calories Per Step</button>
+</div>
+
+
+
+
+<!-- ========================= -->
+<!--        TDEE PAGE          -->
+<!-- ========================= -->
+
+
+<div id="tdeeScreen" class="screen">
+
+
+<h1>TDEE Calculator</h1>
+<p class="small">This model estimates maintenance calories by accounting for physiological, behavioral, dietary, and environmental factors.</p>
+
+
+<div class="grid">
+
+
+<div class="card">
+<h2>User & Metabolic Stats</h2>
+<label>Sex</label>
+<select id="sex"><option value="male">Male</option><option value="female">Female</option></select>
+<label>Age</label><input type="number" id="age" />
+<label>Height (cm)</label><input type="number" id="height" />
+<label>Weight (kg)</label><input type="number" id="weight" />
+<label>Body Fat % (optional)</label><input type="number" id="bodyfat" />
+<label>Do you run hot or cold?</label>
+<select id="thermo"><option value="-0.02">Run cold</option><option value="0" selected>Neutral</option><option value="0.02">Run hot</option></select>
+</div>
+
+
+<div class="card">
+<h2>Stress & Recovery</h2>
+<label>Chronic Stress Level</label>
+<select id="stress">
+<option value="-0.05">Very high</option>
+<option value="-0.02">Moderate</option>
+<option value="0" selected>Low</option>
+<option value="0.02">Highly resilient</option>
+</select>
+<label>Average Sleep (hours)</label>
+<input type="number" id="sleep" value="8" />
+</div>
+
+
+<div class="card">
+<h2>Daily Movement (NEAT)</h2>
+<label>Steps per Day</label><input type="number" id="steps" />
+<label>Walking Intensity</label>
+<select id="speedPreset"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="brisk">Brisk</option><option value="run">Run</option></select>
+<label>General Lifestyle Activity</label>
+<select id="neatLevel"><option value="1.05">Very sedentary</option><option value="1.1">Light</option><option value="1.15">Moderate</option><option value="1.2">Very active</option></select>
+</div>
+
+
+<div class="card">
+<h2>Exercise (EAT)</h2>
+<label>Training Type</label>
+<select id="trainingType"><option value="strength">Strength</option><option value="sports">Sports</option><option value="hiit">HIIT</option><option value="endurance">Endurance</option></select>
+<label>Intensity</label>
+<select id="trainingIntensity"><option value="light">Light</option><option value="moderate" selected>Moderate</option><option value="hard">Hard</option><option value="veryhard">Very Hard</option></select>
+<label>Minutes per Session</label><input type="number" id="trainMinutes" />
+<label>Sessions per Week</label><input type="number" id="trainDays" />
+</div>
+
+
+<div class="card">
+<h2>Diet & TEF</h2>
+<label>Daily Calories</label><input type="number" id="intake" />
+<label>Protein (g)</label><input type="number" id="protein" />
+<label>Carbs (g)</label><input type="number" id="carbs" />
+<label>Fat (g)</label><input type="number" id="fat" />
+<label>Caffeine Intake</label>
+<select id="caffeine"><option value="0">None</option><option value="0.02">Low</option><option value="0.04">Moderate</option><option value="0.06">High</option></select>
+</div>
+
+
+<div class="card">
+<h2>Medications & Hormones</h2>
+<label>Medication Influence</label>
+<select id="meds">
+<option value="0" selected>None</option>
+<option value="-0.05">Beta blockers / antidepressants</option>
+<option value="-0.03">Hormonal suppression</option>
+<option value="0.03">Stimulants / thyroid meds</option>
+</select>
+</div>
+
+
+</div>
+
+
+<button onclick="calculateTDEE()">Calculate TDEE</button>
+<div class="card results" id="results"></div>
+
+
+<button class="home-btn" onclick="showScreen('homeScreen')">Home</button>
+
+
+</div>
+
+
+
+
+<!-- ========================= -->
+<!--   CALORIES PER STEP PAGE  -->
+<!-- ========================= -->
+
+
+<div id="stepsScreen" class="screen">
+
+
+<h1>Calories Per Step Calculator</h1>
+<p class="small">Based strictly on the study: 0.75 kcal·kg⁻¹ per km of level walking.</p>
+
+
+<div class="grid">
+
+
+<div class="card">
+<h2>User Stats</h2>
+<label>Height (cm)</label>
+<input type="number" id="stepHeight" />
+
+
+<label>Weight (kg)</label>
+<input type="number" id="stepWeight" />
+
+
+<label>Steps Taken</label>
+<input type="number" id="stepCount" />
+</div>
+
+
+<div class="card">
+<h2>Walking Pace</h2>
+<label>Pace</label>
+<select id="pace">
+  <option value="0.95">Slow</option>
+  <option value="1" selected>Average</option>
+  <option value="1.05">Fast</option>
+</select>
+<p class="small">Pace modifies stride length slightly. Energy per km remains constant.</p>
+</div>
+
+
+</div>
+
+
+<button onclick="calculateSteps()">Calculate Calories Per Step</button>
+<div class="card results" id="stepResults"></div>
+
+
+<button class="home-btn" onclick="showScreen('homeScreen')">Home</button>
+
+
+</div>
+
+
+</div>
+
+
+<script>
+/* ============================
+      NAVIGATION
+============================ */
+
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+
+
+/* ============================
+      TDEE CALCULATOR
+============================ */
+
+
+function calculateBMR(sex,w,h,a,bf){
+  if(bf){const lm=w*(1-bf/100);return 370+21.6*lm;}
+  return sex==='male'?10*w+6.25*h-5*a+5:10*w+6.25*h-5*a-161;
+}
+function speedFromPreset(p){return{slow:3,normal:5,brisk:6.5,run:9}[p];}
+function stride(h){return h*0.415/100;}
+function calsPerStep(w,s,spd){
+  const met=spd<4?2.5:spd<6?3.3:spd<8?4.3:8;
+  const kpm=(met*3.5*w)/200;
+  const spm=(spd*1000)/(s*60);
+  return kpm/spm;
+}
+function exerciseCals(w,min,type,inten){
+  const base={strength:5,sports:6,hiit:8,endurance:7}[type];
+  const mult={light:.8,moderate:1,hard:1.2,veryhard:1.4}[inten];
+  return(base*mult*3.5*w/200)*min;
+}
+function tefFromMacros(p,c,f){
+  return(p*4*0.25)+(c*4*0.08)+(f*9*0.03);
+}
+
+
+function calculateTDEE(){
+  const sex=sexEl.value, age=+ageEl.value, h=+heightEl.value, w=+weightEl.value, bf=+bodyfatEl.value;
+  const steps=+stepsEl.value, spd=speedFromPreset(speedPreset.value), neatM=+neatLevel.value;
+  const tMin=+trainMinutes.value, tDays=+trainDaysEl.value, tType=trainingType.value, tInt=trainingIntensity.value;
+  const intake=+intakeEl.value, p=+proteinEl.value, c=+carbsEl.value, f=+fatEl.value;
+  const thermo=+thermoEl.value, stress=+stressEl.value, caf=+caffeineEl.value, meds=+medsEl.value;
+
+
+  let bmr=calculateBMR(sex,w,h,age,bf);
+  bmr*=1+thermo+stress+meds;
+
+
+  const s=stride(h); 
+  const cps=calsPerStep(w,s,spd); 
+  const stepCals=cps*steps;
+  const neat=stepCals+(bmr*(neatM-1));
+
+
+  const eatSession=exerciseCals(w,tMin,tType,tInt); 
+  const eat=(eatSession*tDays)/7;
+
+
+  const tef=tefFromMacros(p,c,f)+(intake*caf);
+
+
+  const tdee=bmr+neat+eat+tef;
+
+
+  results.innerHTML=`
+  <h2>Full Metabolic Breakdown</h2>
+  <p><span class='highlight'>Adjusted BMR:</span> ${bmr.toFixed(0)} kcal</p>
+  <p><span class='highlight'>Calories per Step:</span> ${cps.toFixed(4)}</p>
+  <p><span class='highlight'>Step NEAT:</span> ${stepCals.toFixed(0)} kcal</p>
+  <p><span class='highlight'>Total NEAT:</span> ${neat.toFixed(0)} kcal</p>
+  <p><span class='highlight'>Exercise (daily avg):</span> ${eat.toFixed(0)} kcal</p>
+  <p><span class='highlight'>TEF:</span> ${tef.toFixed(0)} kcal</p>
+  <hr><h2>Estimated True Maintenance</h2><h1>${tdee.toFixed(0)} kcal/day</h1>`;
+}
+
+
+const sexEl=document.getElementById('sex'),
+ageEl=document.getElementById('age'),
+heightEl=document.getElementById('height'),
+weightEl=document.getElementById('weight'),
+bodyfatEl=document.getElementById('bodyfat'),
+stepsEl=document.getElementById('steps'),
+speedPreset=document.getElementById('speedPreset'),
+neatLevel=document.getElementById('neatLevel'),
+trainingType=document.getElementById('trainingType'),
+trainingIntensity=document.getElementById('trainingIntensity'),
+trainMinutes=document.getElementById('trainMinutes'),
+trainDaysEl=document.getElementById('trainDays'),
+intakeEl=document.getElementById('intake'),
+proteinEl=document.getElementById('protein'),
+carbsEl=document.getElementById('carbs'),
+fatEl=document.getElementById('fat'),
+thermoEl=document.getElementById('thermo'),
+stressEl=document.getElementById('stress'),
+caffeineEl=document.getElementById('caffeine'),
+medsEl=document.getElementById('meds'),
+results=document.getElementById('results');
+
+
+
+
+/* ============================
+   CALORIES PER STEP CALC
+============================ */
+
+
+function baseStride(h_cm){
+  return (h_cm * 0.415) / 100;
+}
+
+
+function calculateSteps(){
+  const h = +stepHeight.value;
+  const w = +stepWeight.value;
+  const steps = +stepCount.value;
+  const paceMult = +pace.value;
+
+
+  const strideLen = baseStride(h) * paceMult;
+  const stepsPerKm = 1000 / strideLen;
+
+
+  const kcalPerKm = 0.75 * w;
+  const kcalPerStep = kcalPerKm / stepsPerKm;
+  const total = kcalPerStep * steps;
+
+
+  stepResults.innerHTML = `
+    <h2>Walking Energy Cost</h2>
+    <p><span class='highlight'>Stride Length:</span> ${strideLen.toFixed(2)} m</p>
+    <p><span class='highlight'>Steps per km:</span> ${stepsPerKm.toFixed(0)}</p>
+    <p><span class='highlight'>Calories per Step:</span> ${kcalPerStep.toFixed(4)} kcal</p>
+    <p><span class='highlight'>Total Calories Burned:</span> ${total.toFixed(1)} kcal</p>
+  `;
+}
+
+
+const stepHeight=document.getElementById('stepHeight'),
+stepWeight=document.getElementById('stepWeight'),
+stepCount=document.getElementById('stepCount'),
+pace=document.getElementById('pace'),
+stepResults=document.getElementById('stepResults');
+
+
+</script>
+
+
+</body>
+</html>
